@@ -1,0 +1,22 @@
+[Unit]
+Description=Cowrie Elasticsearch Pipeline
+After=network.target
+
+[Service]
+Type=simple
+
+User=analyst
+Group=analyst
+
+WorkingDirectory=/home/analyst/cowrie-analysis/scripts
+
+ExecStart=/home/analyst/venvs/elastic/bin/python /home/analyst/cowrie-analysis/scripts/cowrie_pipeline.py
+
+Restart=always
+RestartSec=5
+
+StandardOutput=append:/home/analyst/cowrie-analysis/scripts/cowrie_pipeline.log
+StandardError=append:/home/analyst/cowrie-analysis/scripts/cowrie_pipeline_error.log
+
+[Install]
+WantedBy=multi-user.target
